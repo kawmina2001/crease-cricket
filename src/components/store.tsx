@@ -129,7 +129,7 @@ export function Page({children}:{children:ReactNode}){
     if(typeof window==='undefined'||typeof IntersectionObserver==='undefined') return;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const targets=Array.from(document.querySelectorAll<HTMLElement>(
-      'main .section-title, main .product-card, main .offer-card, main .gear-guide-row, main .kit-feature-gallery, main .kit-feature-copy, main .trust-card, main .school-inquiry-copy, main .school-inquiry-card, main .review-card, main .tournament-card, main .story-card, main .kit-card, main .category-card, main .promo h2, main .promo > div, main .about-grid > *'
+      'main .section-title, main .product-card, main .offer-card, main .gear-callout, main .gear-character-frame, main .gear-role-header, main .kit-feature-gallery, main .kit-feature-copy, main .trust-card, main .school-inquiry-copy, main .school-inquiry-card, main .review-card, main .tournament-card, main .story-card, main .kit-card, main .category-card, main .promo h2, main .promo > div, main .about-grid > *'
     ));
     if(reduced){
       targets.forEach(el=>el.classList.add('in-view'));
@@ -137,7 +137,9 @@ export function Page({children}:{children:ReactNode}){
     }
     targets.forEach((el,idx)=>{
       el.classList.add('reveal');
-      el.style.setProperty('--reveal-delay',`${(idx%4)*70}ms`);
+      if(!el.style.getPropertyValue('--reveal-delay')){
+        el.style.setProperty('--reveal-delay',`${(idx%4)*70}ms`);
+      }
     });
     const observer=new IntersectionObserver(
       entries=>{

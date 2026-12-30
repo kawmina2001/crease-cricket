@@ -160,77 +160,67 @@ function Home() {
           description="Simple guide to what a cricketer wears, what each item protects, and where to get it."
         />
         <div className="gear-guide-stack">
-          <div className="gear-guide-row">
-            <div className="gear-guide-copy">
-              <span className="eyebrow">{gearGuides.batter.label.toUpperCase()}</span>
-              <h3>{gearGuides.batter.title}</h3>
-              <p className="gear-guide-subtitle">{gearGuides.batter.subtitle}</p>
-              <ul className="gear-simple-list">
-                {gearGuides.batter.items.map((item) => {
-                  const product = products.find((p) => p.id === item.productId);
-                  return (
-                    <li key={item.name}>
-                      <div>
-                        <strong>{item.name}</strong>
-                        <span className="gear-protects">Protects: {item.protects}</span>
-                        <p>{item.detail}</p>
-                      </div>
-                      {product && (
-                        <Link className="text-button" to="/shop/$id" params={{ id: product.id }}>
-                          {money(product.price)} <Arrow />
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <div className="gear-guide-photo">
-              <img
-                src={gearGuides.batter.image}
-                alt="Batter and fielder complete match-day equipment guide"
-                width={900}
-                height={1100}
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          <div className="gear-guide-row reverse">
-            <div className="gear-guide-photo">
-              <img
-                src={gearGuides.keeper.image}
-                alt="Wicket-keeper complete match-day equipment guide"
-                width={900}
-                height={1100}
-                loading="lazy"
-              />
-            </div>
-            <div className="gear-guide-copy">
-              <span className="eyebrow">{gearGuides.keeper.label.toUpperCase()}</span>
-              <h3>{gearGuides.keeper.title}</h3>
-              <p className="gear-guide-subtitle">{gearGuides.keeper.subtitle}</p>
-              <ul className="gear-simple-list">
-                {gearGuides.keeper.items.map((item) => {
-                  const product = products.find((p) => p.id === item.productId);
-                  return (
-                    <li key={item.name}>
-                      <div>
-                        <strong>{item.name}</strong>
-                        <span className="gear-protects">Protects: {item.protects}</span>
-                        <p>{item.detail}</p>
-                      </div>
-                      {product && (
-                        <Link className="text-button" to="/shop/$id" params={{ id: product.id }}>
-                          {money(product.price)} <Arrow />
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
+          {([gearGuides.batter, gearGuides.keeper] as const).map((guide, guideIdx) => {
+            const leftItems = guide.items.slice(0, 3);
+            const rightItems = guide.items.slice(3, 6);
+            const renderCallout = (
+              item: (typeof guide.items)[number],
+              idx: number,
+              side: 'left' | 'right',
+            ) => {
+              const product = products.find((p) => p.id === item.productId);
+              return (
+                <article
+                  key={item.name}
+                  className={`gear-callout gear-callout-${side}`}
+                  style={{ '--reveal-delay': `${idx * 90}ms` } as React.CSSProperties}
+                >
+                  <div className="gear-callout-head">
+                    <span className="gear-callout-num">
+                      0{side === 'left' ? idx + 1 : idx + 4}
+                    </span>
+                    <strong>{item.name}</strong>
+                  </div>
+                  <span className="gear-protects">Protects: {item.protects}</span>
+                  <p>{item.detail}</p>
+                  {product && (
+                    <Link className="text-button" to="/shop/$id" params={{ id: product.id }}>
+                      {money(product.price)} <Arrow />
+                    </Link>
+                  )}
+                </article>
+              );
+            };
+            return (
+              <div className="gear-role-block" key={guide.label}>
+                <div className="gear-role-header">
+                  <span className="eyebrow">{guide.label.toUpperCase()}</span>
+                  <h3>{guide.title}</h3>
+                  <p className="gear-guide-subtitle">{guide.subtitle}</p>
+                </div>
+                <div className="gear-stage">
+                  <div className="gear-side gear-side-left">
+                    {leftItems.map((item, idx) => renderCallout(item, idx, 'left'))}
+                  </div>
+                  <div className="gear-character-frame">
+                    <img
+                      src={guide.image}
+                      alt={`${guide.label} 2D equipment protection guide`}
+                      width={900}
+                      height={1100}
+                      loading="lazy"
+                    />
+                    <span className="gear-character-tag">
+                      0{guideIdx + 1} / {guide.label.toUpperCase()}
+                    </span>
+                  </div>
+                  <div className="gear-side gear-side-right">
+                    {rightItems.map((item, idx) => renderCallout(item, idx, 'right'))}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <div className="size-finder">
