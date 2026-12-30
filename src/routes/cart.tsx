@@ -1,0 +1,6 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { Printer } from 'lucide-react';
+import { head } from '@/data/cricket';
+import { Page, CartLines, OrderSummary, useStore, Arrow } from '@/components/store';
+export const Route=createFileRoute('/cart')({component:Cart,head:()=>head('Your kit bag','Review your equipment in the demo shopping cart.')});
+function Cart(){const {items,clear}=useStore();return <Page><section className="page-section"><div className="page-heading"><span className="eyebrow">READY FOR THE NEXT INNINGS?</span><h1>YOUR <em>KIT BAG.</em></h1></div>{items.length?<div className="checkout-layout"><div><CartLines/><button className="text-button" onClick={clear}>CLEAR KIT BAG</button><Link className="text-button" to="/shop">CONTINUE SHOPPING <Arrow/></Link></div><div><OrderSummary/><Link className="button dark-button wide" to="/checkout">DEMO CHECKOUT <Arrow/></Link><button type="button" className="button pill-button wide" onClick={()=>window.print()}><Printer size={15}/> PRINT / SAVE QUOTE PDF</button></div></div>:<div className="empty-state"><h2>A fresh innings starts here.</h2><p>Your kit bag is empty. Find something made for your game.</p><Link to="/shop" className="button dark-button">EXPLORE THE COLLECTION <Arrow/></Link></div>}</section></Page>;}
